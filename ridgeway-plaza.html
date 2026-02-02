@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ridgeway Plaza - 151 Halal Restaurants</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            padding-bottom: 80px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .header {
+            background: linear-gradient(180deg, #0a0a0a 0%, transparent 100%);
+            color: white;
+            padding: 30px 20px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #fff 0%, #999 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: #888;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .search-bar {
+            padding: 15px 20px;
+            background: #0a0a0a;
+            position: sticky;
+            top: 90px;
+            z-index: 99;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            font-size: 16px;
+            color: #fff;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: #222;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .filters {
+            padding: 10px 20px 15px;
+            background: #0a0a0a;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-chip {
+            padding: 10px 20px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #999;
+        }
+
+        .filter-chip:active {
+            transform: scale(0.96);
+        }
+
+        .filter-chip.active {
+            background: #ff6b35;
+            color: #fff;
+            border-color: #ff6b35;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .restaurant-list {
+            padding: 15px 20px;
+        }
+
+        .restaurant-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%);
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restaurant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .restaurant-card:hover::before {
+            opacity: 1;
+        }
+
+        .restaurant-card:active {
+            transform: scale(0.98);
+        }
+
+        .restaurant-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .restaurant-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.3px;
+        }
+
+        .restaurant-cuisine {
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .restaurant-price {
+            font-size: 16px;
+            color: #ff6b35;
+            font-weight: 700;
+        }
+
+        .restaurant-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #999;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .special-badge {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.15);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: #ff6b35;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .visited-badge {
+            background: #00d4aa;
+            color: #0a0a0a;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        .known-for-tag {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.15);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: #ff6b35;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .detail-view {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #0a0a0a;
+            z-index: 200;
+            overflow-y: auto;
+        }
+
+        .detail-view.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .detail-header {
+            background: linear-gradient(180deg, #1a1a1a 0%, transparent 100%);
+            color: white;
+            padding: 30px 20px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 201;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .back-button {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 8px 16px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .back-button:active {
+            transform: scale(0.96);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .detail-content {
+            padding: 20px;
+        }
+
+        .detail-section {
+            margin-bottom: 35px;
+        }
+
+        .detail-section h3 {
+            font-size: 22px;
+            margin-bottom: 18px;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-name {
+            font-weight: 600;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .menu-item-desc {
+            font-size: 14px;
+            color: #888;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            color: #ff6b35;
+            font-size: 16px;
+        }
+
+        .notes-section {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .note-item {
+            background: #0a0a0a;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 3px solid #ff6b35;
+        }
+
+        .note-date {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .add-note-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .add-note-btn:active {
+            transform: scale(0.98);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 20px;
+            z-index: 100;
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #666;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active {
+            color: #ff6b35;
+        }
+
+        .nav-icon {
+            font-size: 28px;
+            margin-bottom: 4px;
+            transition: transform 0.2s;
+        }
+
+        .nav-item.active .nav-icon {
+            transform: scale(1.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%);
+            border: 1px solid #2a2a2a;
+            padding: 20px 15px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-view {
+            display: none;
+            padding: 20px;
+        }
+
+        .profile-view.active {
+            display: block;
+        }
+
+        .profile-view h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-view h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 25px 0 15px 0;
+            letter-spacing: -0.3px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #666;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: #ff6b35;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn.active {
+            background: rgba(255, 107, 53, 0.2);
+            border-color: #ff6b35;
+        }
+
+        .action-btn:active {
+            transform: scale(0.96);
+        }
+
+        .contact-section {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            font-size: 20px;
+        }
+
+        .delivery-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .delivery-btn {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #00d4aa, #00b894);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .delivery-btn.doordash {
+            background: linear-gradient(135deg, #ff3008, #d62200);
+        }
+
+        .delivery-btn:active {
+            transform: scale(0.96);
+        }
+
+        .similar-section {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .similar-card {
+            background: #0a0a0a;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .similar-card:active {
+            transform: scale(0.98);
+        }
+
+        .menu-search-bar {
+            padding: 15px 20px;
+            background: #0a0a0a;
+            position: sticky;
+            top: 165px;
+            z-index: 98;
+            display: none;
+        }
+
+        .menu-search-bar.active {
+            display: block;
+        }
+
+        .search-results-header {
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .badge-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 300;
+            animation: fadeIn 0.3s;
+        }
+
+        .badge-modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .badge-content {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            border: 2px solid #ff6b35;
+            box-shadow: 0 0 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .badge-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .badge-name {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .badge-desc {
+            font-size: 16px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .badge-close {
+            padding: 12px 30px;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .badge-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .badge-card.unlocked {
+            border-color: #ff6b35;
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .badge-card.locked {
+            opacity: 0.4;
+        }
+
+        .badge-card-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .badge-card-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .upload-receipt-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00d4aa, #00b894);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .receipt-input {
+            display: none;
+        }
+
+        .wait-time-info {
+            background: rgba(255, 107, 53, 0.15);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: #ff6b35;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .owner-story-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+            border: none;
+        }
+
+        .recommendations-section {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-card {
+            background: #0a0a0a;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 3px solid #00d4aa;
+        }
+
+        .recommendation-title {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .recommendation-desc {
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>Ridgeway Plaza</h1>
+        <p>151 Halal Restaurants in Mississauga</p>
+    </div>
+
+    <!-- Main Browse View -->
+    <div id="browseView">
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Search restaurants..." id="searchInput">
+        </div>
+
+        <!-- Menu Search Bar (hidden by default) -->
+        <div class="menu-search-bar" id="menuSearchBar">
+            <input type="text" class="search-input" placeholder="Try: 'which places have nihari?' or 'where can I find biryani?'" id="menuSearchInput">
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="pakistani">Pakistani</button>
+            <button class="filter-chip" data-filter="indian">Indian</button>
+            <button class="filter-chip" data-filter="middle-eastern">Middle Eastern</button>
+            <button class="filter-chip" data-filter="afghan">Afghan</button>
+            <button class="filter-chip" data-filter="bengali">Bengali</button>
+            <button class="filter-chip" data-filter="specials">Today's Specials</button>
+            <button class="filter-chip" data-filter="favorites">❤️ Favorites</button>
+            <button class="filter-chip" data-filter="trynext">🔖 Try Next</button>
+            <button class="filter-chip" data-filter="menu-search" id="menuSearchToggle">🔍 Search Menu</button>
+        </div>
+
+        <!-- Restaurant List -->
+        <div class="restaurant-list" id="restaurantList"></div>
+    </div>
+
+    <!-- Detail View -->
+    <div class="detail-view" id="detailView">
+        <div class="detail-header">
+            <button class="back-button" id="backButton">← Back</button>
+            <h2 id="detailName"></h2>
+            <p id="detailCuisine"></p>
+        </div>
+        <div class="detail-content">
+            <div class="wait-time-info" id="waitTimeInfo"></div>
+
+            <div class="detail-section contact-section">
+                <a href="#" class="contact-item" id="callLink">
+                    <span class="contact-icon">📞</span>
+                    <span id="phoneNumber"></span>
+                </a>
+                <div class="contact-item">
+                    <span class="contact-icon">🕐</span>
+                    <span id="hoursInfo"></span>
+                </div>
+            </div>
+
+            <div class="detail-section" id="ownerStorySection" style="display: none;">
+                <h3>Meet the Owner</h3>
+                <iframe id="ownerStoryVideo" class="owner-story-video" src="" allowfullscreen></iframe>
+            </div>
+
+            <div class="detail-section" id="deliverySection">
+                <h3>Order Delivery</h3>
+                <div class="delivery-links" id="deliveryLinks"></div>
+            </div>
+
+            <div class="detail-section">
+                <h3>Menu Highlights</h3>
+                <div id="menuItems"></div>
+            </div>
+            
+            <div class="detail-section" id="specialsSection" style="display: none;">
+                <h3>Today's Special</h3>
+                <div id="specialContent"></div>
+            </div>
+
+            <div class="detail-section similar-section" id="similarSection">
+                <h3>Similar Restaurants</h3>
+                <div id="similarRestaurants"></div>
+            </div>
+
+            <div class="detail-section notes-section">
+                <h3>My Notes</h3>
+                <div id="notesContent">
+                    <div class="empty-state">No notes yet. Try something and add your thoughts!</div>
+                </div>
+                <button class="add-note-btn" id="addNoteBtn">+ Add Note</button>
+                <input type="file" id="receiptInput" class="receipt-input" accept="image/*" capture="environment">
+                <button class="upload-receipt-btn" id="uploadReceiptBtn">📸 Upload Receipt to Verify Visit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile View -->
+    <div class="profile-view" id="profileView">
+        <h2 style="margin-bottom: 20px;">My Stats</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="visitedCount">0</div>
+                <div class="stat-label">Visited</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="notesCount">0</div>
+                <div class="stat-label">Notes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="badgesCount">0</div>
+                <div class="stat-label">Badges</div>
+            </div>
+        </div>
+
+        <div class="recommendations-section" id="recommendationsSection">
+            <h3 style="margin-bottom: 15px;">Recommended For You</h3>
+            <div id="recommendationsContent"></div>
+        </div>
+
+        <h3 style="margin: 20px 0 10px 0;">My Badges</h3>
+        <div class="badges-grid" id="badgesGrid"></div>
+
+        <h3 style="margin: 30px 0 10px 0;">My Visited Places</h3>
+        <div id="visitedList"></div>
+    </div>
+
+    <!-- Badge Unlock Modal -->
+    <div class="badge-modal" id="badgeModal">
+        <div class="badge-content">
+            <div class="badge-icon" id="badgeModalIcon"></div>
+            <div class="badge-name" id="badgeModalName"></div>
+            <div class="badge-desc" id="badgeModalDesc"></div>
+            <button class="badge-close" id="badgeModalClose">Awesome!</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="nav-item active" data-view="browse">
+            <div class="nav-icon">🏪</div>
+            <div>Browse</div>
+        </button>
+        <button class="nav-item" data-view="profile">
+            <div class="nav-icon">👤</div>
+            <div>Profile</div>
+        </button>
+    </div>
+
+    <script>
+        // Mock Data
+        const restaurants = [
+            {
+                id: 1,
+                name: "Karahi Boys",
+                cuisine: "Pakistani",
+                price: "$$",
+                rating: 4.7,
+                special: "Chicken Karahi - $15.99",
+                landmark: "Near Jabal",
+                knownFor: "Family portions",
+                hours: "11am - 11pm",
+                phone: "(905) 555-0101",
+                ubereats: "https://ubereats.com",
+                doordash: "https://doordash.com",
+                waitTime: "Usually busy Fri-Sun 6-8pm",
+                ownerStory: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Karahi+Boys",
+                menu: [
+                    { name: "Chicken Karahi", desc: "Traditional Pakistani curry", price: "$16.99" },
+                    { name: "Mutton Karahi", desc: "Slow-cooked mutton", price: "$19.99" },
+                    { name: "Nihari", desc: "Beef stew with spices", price: "$17.99" },
+                    { name: "Haleem", desc: "Wheat and meat porridge", price: "$12.99" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Biryani House",
+                cuisine: "Pakistani",
+                price: "$$",
+                rating: 4.8,
+                special: null,
+                landmark: "Next to Apna Farm",
+                knownFor: "Kid friendly options",
+                hours: "10am - 10pm",
+                phone: "(905) 555-0102",
+                ubereats: "https://ubereats.com",
+                doordash: null,
+                waitTime: "Quiet weekdays, busy weekends",
+                ownerStory: null,
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Biryani+House",
+                menu: [
+                    { name: "Chicken Biryani", desc: "Aromatic rice with chicken", price: "$14.99" },
+                    { name: "Mutton Biryani", desc: "Tender mutton with basmati", price: "$18.99" },
+                    { name: "Fish Biryani", desc: "Coastal style biryani", price: "$16.99" },
+                    { name: "Vegetable Biryani", desc: "Mixed vegetables", price: "$11.99" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Shawarma Palace",
+                cuisine: "Middle Eastern",
+                price: "$",
+                rating: 4.6,
+                special: "Combo Deal - $12.99",
+                landmark: "Near the gas station",
+                knownFor: "Quick bites",
+                hours: "11am - 1am",
+                phone: "(905) 555-0103",
+                ubereats: "https://ubereats.com",
+                doordash: "https://doordash.com",
+                waitTime: "Always quick service",
+                ownerStory: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Shawarma+Palace",
+                menu: [
+                    { name: "Chicken Shawarma", desc: "Wrapped in fresh pita", price: "$9.99" },
+                    { name: "Beef Shawarma", desc: "Slow-roasted beef", price: "$10.99" },
+                    { name: "Mixed Platter", desc: "Chicken and beef combo", price: "$14.99" },
+                    { name: "Falafel Wrap", desc: "Crispy chickpea fritters", price: "$8.99" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Tandoor Nights",
+                cuisine: "Indian",
+                price: "$$",
+                rating: 4.5,
+                special: null,
+                landmark: "Across from Jabal",
+                knownFor: "Date night spot",
+                hours: "5pm - 11pm",
+                phone: "(905) 555-0104",
+                ubereats: null,
+                doordash: "https://doordash.com",
+                waitTime: "Book ahead on weekends",
+                ownerStory: null,
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Tandoor+Nights",
+                menu: [
+                    { name: "Butter Chicken", desc: "Creamy tomato curry", price: "$15.99" },
+                    { name: "Tandoori Platter", desc: "Mixed grilled meats", price: "$22.99" },
+                    { name: "Paneer Tikka", desc: "Grilled cottage cheese", price: "$13.99" },
+                    { name: "Naan Basket", desc: "Assorted breads", price: "$6.99" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Afghan Kebab House",
+                cuisine: "Afghan",
+                price: "$$",
+                rating: 4.9,
+                special: "Kabuli Pulao - $18.99",
+                landmark: "Near Apna Farm",
+                knownFor: "Epic rice dishes",
+                hours: "12pm - 10pm",
+                phone: "(905) 555-0105",
+                ubereats: "https://ubereats.com",
+                doordash: "https://doordash.com",
+                waitTime: "Busy Thu-Sun evenings",
+                ownerStory: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Afghan+Kebab+House",
+                menu: [
+                    { name: "Kabuli Pulao", desc: "Rice with lamb and raisins", price: "$19.99" },
+                    { name: "Chapli Kebab", desc: "Flat minced meat patties", price: "$14.99" },
+                    { name: "Lamb Tikka", desc: "Grilled lamb skewers", price: "$17.99" },
+                    { name: "Mantu", desc: "Steamed dumplings", price: "$13.99" }
+                ]
+            },
+            {
+                id: 6,
+                name: "Chaat Corner",
+                cuisine: "Indian",
+                price: "$",
+                rating: 4.4,
+                special: null,
+                landmark: "Back corner near entrance",
+                knownFor: "Popular study spot",
+                hours: "9am - 10pm",
+                phone: "(905) 555-0106",
+                ubereats: "https://ubereats.com",
+                doordash: null,
+                waitTime: "Quiet mornings, busy afternoons",
+                ownerStory: null,
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Chaat+Corner",
+                menu: [
+                    { name: "Pani Puri", desc: "Crispy shells with spiced water", price: "$6.99" },
+                    { name: "Dahi Bhalla", desc: "Lentil fritters in yogurt", price: "$7.99" },
+                    { name: "Samosa Chaat", desc: "Crushed samosas topped", price: "$8.99" },
+                    { name: "Pav Bhaji", desc: "Spiced vegetables with bread", price: "$9.99" }
+                ]
+            },
+            {
+                id: 7,
+                name: "Dhaka Sweets",
+                cuisine: "Bengali",
+                price: "$",
+                rating: 4.7,
+                special: "Kacchi Biryani Special",
+                landmark: "Next to Jabal",
+                knownFor: "Epic dessert options",
+                hours: "10am - 11pm",
+                phone: "(905) 555-0107",
+                ubereats: "https://ubereats.com",
+                doordash: "https://doordash.com",
+                waitTime: "Lines on weekends",
+                ownerStory: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Dhaka+Sweets",
+                menu: [
+                    { name: "Kacchi Biryani", desc: "Raw marinated meat cooked with rice", price: "$16.99" },
+                    { name: "Hilsa Fish Curry", desc: "Bengali delicacy", price: "$19.99" },
+                    { name: "Rosogolla", desc: "Sweet cottage cheese balls", price: "$4.99" },
+                    { name: "Mishti Doi", desc: "Sweet yogurt", price: "$3.99" }
+                ]
+            },
+            {
+                id: 8,
+                name: "Lahori Nashta",
+                cuisine: "Pakistani",
+                price: "$",
+                rating: 4.8,
+                special: null,
+                landmark: "Near gas station entrance",
+                knownFor: "Breakfast champion",
+                hours: "7am - 2pm",
+                phone: "(905) 555-0108",
+                ubereats: null,
+                doordash: null,
+                waitTime: "Packed on Sunday mornings",
+                ownerStory: null,
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Lahori+Nashta",
+                menu: [
+                    { name: "Halwa Puri", desc: "Traditional breakfast", price: "$9.99" },
+                    { name: "Aloo Paratha", desc: "Potato stuffed flatbread", price: "$7.99" },
+                    { name: "Chai & Samosa", desc: "Tea with crispy pastry", price: "$5.99" },
+                    { name: "Channay", desc: "Spiced chickpeas", price: "$8.99" }
+                ]
+            },
+            {
+                id: 9,
+                name: "Mezze Kitchen",
+                cuisine: "Middle Eastern",
+                price: "$$",
+                rating: 4.6,
+                special: "Family Feast - $49.99",
+                landmark: "Opposite Apna Farm",
+                knownFor: "Group dining",
+                hours: "11am - 11pm",
+                phone: "(905) 555-0109",
+                ubereats: "https://ubereats.com",
+                doordash: "https://doordash.com",
+                waitTime: "Reserve for groups of 6+",
+                ownerStory: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Mezze+Kitchen",
+                menu: [
+                    { name: "Mixed Grill", desc: "Assorted kebabs", price: "$24.99" },
+                    { name: "Hummus Plate", desc: "With fresh pita", price: "$8.99" },
+                    { name: "Lamb Kofta", desc: "Ground lamb skewers", price: "$16.99" },
+                    { name: "Baklava", desc: "Sweet pastry", price: "$5.99" }
+                ]
+            },
+            {
+                id: 10,
+                name: "Masala Grill",
+                cuisine: "Indian",
+                price: "$$",
+                rating: 4.5,
+                special: null,
+                landmark: "West side near parking",
+                knownFor: "Vegetarian friendly",
+                hours: "12pm - 10pm",
+                phone: "(905) 555-0110",
+                ubereats: "https://ubereats.com",
+                doordash: null,
+                waitTime: "Steady throughout the day",
+                ownerStory: null,
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Masala+Grill",
+                menu: [
+                    { name: "Chicken Tikka Masala", desc: "Creamy spiced curry", price: "$15.99" },
+                    { name: "Lamb Rogan Josh", desc: "Kashmiri curry", price: "$18.99" },
+                    { name: "Garlic Naan", desc: "Fresh from tandoor", price: "$3.99" },
+                    { name: "Mango Lassi", desc: "Yogurt smoothie", price: "$4.99" }
+                ]
+            },
+            {
+                id: 11,
+                name: "Kabul Express",
+                cuisine: "Afghan",
+                price: "$",
+                rating: 4.7,
+                special: "Lunch Combo - $11.99",
+                landmark: "Near Jabal main entrance",
+                knownFor: "Kid friendly options",
+                hours: "11am - 9pm",
+                phone: "(905) 555-0111",
+                ubereats: "https://ubereats.com",
+                doordash: "https://doordash.com",
+                waitTime: "Fast service anytime",
+                ownerStory: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Kabul+Express",
+                menu: [
+                    { name: "Chicken Kebab Wrap", desc: "With fresh veggies", price: "$9.99" },
+                    { name: "Beef Tikka Plate", desc: "With rice and salad", price: "$14.99" },
+                    { name: "Bolani", desc: "Stuffed flatbread", price: "$6.99" },
+                    { name: "Afghan Tea", desc: "Cardamom tea", price: "$2.99" }
+                ]
+            },
+            {
+                id: 12,
+                name: "Spice Route",
+                cuisine: "Pakistani",
+                price: "$$$",
+                rating: 4.9,
+                special: null,
+                landmark: "Behind Apna Farm plaza",
+                knownFor: "Special occasions",
+                hours: "5pm - 12am",
+                phone: "(905) 555-0112",
+                ubereats: null,
+                doordash: "https://doordash.com",
+                waitTime: "Book 2-3 days ahead",
+                ownerStory: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                image: "https://via.placeholder.com/800x400/1a1a1a/ff6b35?text=Spice+Route",
+                menu: [
+                    { name: "Lamb Chops", desc: "Marinated and grilled", price: "$26.99" },
+                    { name: "Seekh Kebab", desc: "Minced meat skewers", price: "$17.99" },
+                    { name: "Chicken Jalfrezi", desc: "Stir-fried curry", price: "$16.99" },
+                    { name: "Dal Makhani", desc: "Creamy black lentils", price: "$12.99" }
+                ]
+            }
+        ];
+
+        // Badge System
+        const badges = [
+            { id: 'first_visit', name: 'First Timer', desc: 'Visited your first restaurant', icon: '🎉', requirement: 1 },
+            { id: 'explorer', name: 'Explorer', desc: 'Tried 5 different restaurants', icon: '🗺️', requirement: 5 },
+            { id: 'foodie', name: 'Foodie', desc: 'Tried 10 different restaurants', icon: '🍽️', requirement: 10 },
+            { id: 'legend', name: 'Plaza Legend', desc: 'Tried 25 different restaurants', icon: '👑', requirement: 25 },
+            { id: 'pakistani_expert', name: 'Pakistani Expert', desc: 'Tried 5 Pakistani restaurants', icon: '🇵🇰', requirement: 5, cuisine: 'Pakistani' },
+            { id: 'indian_expert', name: 'Indian Expert', desc: 'Tried 5 Indian restaurants', icon: '🇮🇳', requirement: 5, cuisine: 'Indian' },
+            { id: 'middle_east_expert', name: 'Middle East Expert', desc: 'Tried 3 Middle Eastern restaurants', icon: '🌍', requirement: 3, cuisine: 'Middle Eastern' },
+            { id: 'weekend_warrior', name: 'Weekend Warrior', desc: 'Visit 3 times in one weekend', icon: '⚡', requirement: 3, type: 'weekend' },
+            { id: 'dessert_hunter', name: 'Dessert Hunter', desc: 'Try 3 dessert spots', icon: '🍰', requirement: 3, tag: 'Epic dessert options' }
+        ];
+
+        // Local Storage
+        const storage = {
+            getNotes: (restaurantId) => {
+                const notes = JSON.parse(localStorage.getItem(`notes_${restaurantId}`) || '[]');
+                return notes;
+            },
+            addNote: (restaurantId, note) => {
+                const notes = storage.getNotes(restaurantId);
+                notes.push({
+                    text: note,
+                    date: new Date().toLocaleDateString()
+                });
+                localStorage.setItem(`notes_${restaurantId}`, JSON.stringify(notes));
+            },
+            getVisited: () => {
+                return new Set(JSON.parse(localStorage.getItem('visited') || '[]'));
+            },
+            addVisited: (restaurantId) => {
+                const visited = storage.getVisited();
+                visited.add(restaurantId);
+                localStorage.setItem('visited', JSON.stringify([...visited]));
+                storage.checkBadges();
+            },
+            getFavorites: () => {
+                return new Set(JSON.parse(localStorage.getItem('favorites') || '[]'));
+            },
+            toggleFavorite: (restaurantId) => {
+                const favorites = storage.getFavorites();
+                if (favorites.has(restaurantId)) {
+                    favorites.delete(restaurantId);
+                } else {
+                    favorites.add(restaurantId);
+                }
+                localStorage.setItem('favorites', JSON.stringify([...favorites]));
+                return favorites.has(restaurantId);
+            },
+            getTryNext: () => {
+                return new Set(JSON.parse(localStorage.getItem('trynext') || '[]'));
+            },
+            toggleTryNext: (restaurantId) => {
+                const trynext = storage.getTryNext();
+                if (trynext.has(restaurantId)) {
+                    trynext.delete(restaurantId);
+                } else {
+                    trynext.add(restaurantId);
+                }
+                localStorage.setItem('trynext', JSON.stringify([...trynext]));
+                return trynext.has(restaurantId);
+            },
+            getReceipts: () => {
+                return JSON.parse(localStorage.getItem('receipts') || '[]');
+            },
+            addReceipt: (restaurantId, imageData) => {
+                const receipts = storage.getReceipts();
+                receipts.push({
+                    restaurantId,
+                    imageData,
+                    date: new Date().toISOString(),
+                    verified: true
+                });
+                localStorage.setItem('receipts', JSON.stringify(receipts));
+                storage.addVisited(restaurantId);
+            },
+            getUnlockedBadges: () => {
+                return new Set(JSON.parse(localStorage.getItem('badges') || '[]'));
+            },
+            unlockBadge: (badgeId) => {
+                const unlockedBadges = storage.getUnlockedBadges();
+                if (!unlockedBadges.has(badgeId)) {
+                    unlockedBadges.add(badgeId);
+                    localStorage.setItem('badges', JSON.stringify([...unlockedBadges]));
+                    return true;
+                }
+                return false;
+            },
+            checkBadges: () => {
+                const visited = storage.getVisited();
+                const visitedArray = [...visited];
+                const newBadges = [];
+                
+                badges.forEach(badge => {
+                    if (storage.getUnlockedBadges().has(badge.id)) return;
+                    
+                    let earned = false;
+                    
+                    if (badge.cuisine) {
+                        const cuisineCount = visitedArray.filter(id => {
+                            const r = restaurants.find(rest => rest.id === id);
+                            return r && r.cuisine === badge.cuisine;
+                        }).length;
+                        earned = cuisineCount >= badge.requirement;
+                    } else if (badge.tag) {
+                        const tagCount = visitedArray.filter(id => {
+                            const r = restaurants.find(rest => rest.id === id);
+                            return r && r.knownFor === badge.tag;
+                        }).length;
+                        earned = tagCount >= badge.requirement;
+                    } else {
+                        earned = visited.size >= badge.requirement;
+                    }
+                    
+                    if (earned && storage.unlockBadge(badge.id)) {
+                        newBadges.push(badge);
+                    }
+                });
+                
+                return newBadges;
+            }
+        };
+
+        // State
+        let currentFilter = 'all';
+        let currentRestaurant = null;
+
+        // Render Functions
+        function renderRestaurants(filter = 'all', search = '', menuSearch = '') {
+            let filtered = restaurants;
+
+            // Menu search mode
+            if (menuSearch) {
+                filtered = restaurants.filter(r => 
+                    r.menu.some(item => 
+                        item.name.toLowerCase().includes(menuSearch.toLowerCase()) ||
+                        item.desc.toLowerCase().includes(menuSearch.toLowerCase())
+                    )
+                );
+                document.getElementById('restaurantList').innerHTML = 
+                    `<div class="search-results-header">Restaurants with "${menuSearch}"</div>`;
+            } else {
+                // Regular filtering
+                if (filter === 'favorites') {
+                    const favorites = storage.getFavorites();
+                    filtered = filtered.filter(r => favorites.has(r.id));
+                } else if (filter === 'trynext') {
+                    const trynext = storage.getTryNext();
+                    filtered = filtered.filter(r => trynext.has(r.id));
+                } else if (filter !== 'all') {
+                    if (filter === 'specials') {
+                        filtered = filtered.filter(r => r.special);
+                    } else {
+                        filtered = filtered.filter(r => r.cuisine.toLowerCase() === filter);
+                    }
+                }
+
+                if (search) {
+                    filtered = filtered.filter(r => 
+                        r.name.toLowerCase().includes(search.toLowerCase()) ||
+                        r.cuisine.toLowerCase().includes(search.toLowerCase())
+                    );
+                }
+            }
+
+            const visited = storage.getVisited();
+            const favorites = storage.getFavorites();
+            const trynext = storage.getTryNext();
+            
+            const html = filtered.map(r => `
+                <div class="restaurant-card" data-id="${r.id}">
+                    <div class="restaurant-header">
+                        <div>
+                            <div class="restaurant-name">
+                                ${r.name}
+                                ${visited.has(r.id) ? '<span class="visited-badge">✓ Visited</span>' : ''}
+                            </div>
+                            <div class="restaurant-cuisine">${r.cuisine}</div>
+                        </div>
+                        <div class="restaurant-price">${r.price}</div>
+                    </div>
+                    <div class="restaurant-meta">
+                        <span>⭐ ${r.rating}</span>
+                        <span>📍 ${r.landmark}</span>
+                    </div>
+                    <div class="known-for-tag">${r.knownFor}</div>
+                    ${r.special ? `<div class="special-badge">🔥 ${r.special}</div>` : ''}
+                    <div class="action-buttons">
+                        <button class="action-btn ${favorites.has(r.id) ? 'active' : ''}" data-action="favorite" data-id="${r.id}">
+                            ${favorites.has(r.id) ? '❤️ Favorited' : '🤍 Favorite'}
+                        </button>
+                        <button class="action-btn ${trynext.has(r.id) ? 'active' : ''}" data-action="trynext" data-id="${r.id}">
+                            ${trynext.has(r.id) ? '🔖 Saved' : '📌 Try Next'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            if (menuSearch) {
+                document.getElementById('restaurantList').innerHTML += html;
+            } else {
+                document.getElementById('restaurantList').innerHTML = html;
+            }
+        }
+
+        function showDetail(restaurantId) {
+            currentRestaurant = restaurants.find(r => r.id === restaurantId);
+            if (!currentRestaurant) return;
+
+            document.getElementById('detailName').textContent = currentRestaurant.name;
+            document.getElementById('detailCuisine').textContent = currentRestaurant.cuisine + ' • ' + currentRestaurant.price + ' • 📍 ' + currentRestaurant.landmark;
+
+            // Wait time
+            document.getElementById('waitTimeInfo').textContent = '⏱️ ' + currentRestaurant.waitTime;
+
+            // Contact info
+            const cleanPhone = currentRestaurant.phone.replace(/[^0-9]/g, '');
+            document.getElementById('phoneNumber').textContent = currentRestaurant.phone;
+            document.getElementById('callLink').href = `tel:+1${cleanPhone}`;
+            document.getElementById('hoursInfo').textContent = currentRestaurant.hours;
+
+            // Owner story
+            if (currentRestaurant.ownerStory) {
+                document.getElementById('ownerStorySection').style.display = 'block';
+                document.getElementById('ownerStoryVideo').src = currentRestaurant.ownerStory;
+            } else {
+                document.getElementById('ownerStorySection').style.display = 'none';
+            }
+
+            // Delivery links
+            const deliveryHtml = [];
+            if (currentRestaurant.ubereats) {
+                deliveryHtml.push(`<a href="${currentRestaurant.ubereats}" class="delivery-btn" target="_blank">Order on Uber Eats</a>`);
+            }
+            if (currentRestaurant.doordash) {
+                deliveryHtml.push(`<a href="${currentRestaurant.doordash}" class="delivery-btn doordash" target="_blank">Order on DoorDash</a>`);
+            }
+            
+            if (deliveryHtml.length > 0) {
+                document.getElementById('deliverySection').style.display = 'block';
+                document.getElementById('deliveryLinks').innerHTML = deliveryHtml.join('');
+            } else {
+                document.getElementById('deliverySection').style.display = 'none';
+            }
+
+            // Menu
+            const menuHtml = currentRestaurant.menu.map(item => `
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">${item.name}</div>
+                        <div class="menu-item-desc">${item.desc}</div>
+                    </div>
+                    <div class="menu-item-price">${item.price}</div>
+                </div>
+            `).join('');
+            document.getElementById('menuItems').innerHTML = menuHtml;
+
+            // Specials
+            if (currentRestaurant.special) {
+                document.getElementById('specialsSection').style.display = 'block';
+                document.getElementById('specialContent').innerHTML = `
+                    <div class="menu-item">
+                        <div class="menu-item-name">${currentRestaurant.special}</div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('specialsSection').style.display = 'none';
+            }
+
+            // Similar restaurants (same cuisine, different restaurant)
+            const similar = restaurants
+                .filter(r => r.id !== currentRestaurant.id && r.cuisine === currentRestaurant.cuisine)
+                .slice(0, 3);
+            
+            const similarHtml = similar.map(r => `
+                <div class="similar-card" data-id="${r.id}">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">${r.name}</div>
+                            <div style="font-size: 13px; color: #888;">${r.knownFor} • ${r.price}</div>
+                        </div>
+                        <div style="color: #ff6b35;">⭐ ${r.rating}</div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('similarRestaurants').innerHTML = similarHtml;
+
+            renderNotes();
+            document.getElementById('detailView').classList.add('active');
+        }
+
+        function renderNotes() {
+            const notes = storage.getNotes(currentRestaurant.id);
+            const html = notes.length > 0 
+                ? notes.map(note => `
+                    <div class="note-item">
+                        <div class="note-date">${note.date}</div>
+                        <div>${note.text}</div>
+                    </div>
+                `).join('')
+                : '<div class="empty-state">No notes yet. Try something and add your thoughts!</div>';
+            
+            document.getElementById('notesContent').innerHTML = html;
+        }
+
+        function renderProfile() {
+            const visited = storage.getVisited();
+            const totalNotes = restaurants.reduce((sum, r) => 
+                sum + storage.getNotes(r.id).length, 0
+            );
+            const unlockedBadges = storage.getUnlockedBadges();
+
+            document.getElementById('visitedCount').textContent = visited.size;
+            document.getElementById('notesCount').textContent = totalNotes;
+            document.getElementById('badgesCount').textContent = unlockedBadges.size;
+
+            // Render badges
+            const badgesHtml = badges.map(badge => {
+                const unlocked = unlockedBadges.has(badge.id);
+                return `
+                    <div class="badge-card ${unlocked ? 'unlocked' : 'locked'}">
+                        <div class="badge-card-icon">${badge.icon}</div>
+                        <div class="badge-card-name">${badge.name}</div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('badgesGrid').innerHTML = badgesHtml;
+
+            // Smart recommendations based on history
+            const visitedArray = [...visited];
+            const recommendations = [];
+            
+            if (visitedArray.length > 0) {
+                // Recommend based on favorite cuisines
+                const cuisineCount = {};
+                visitedArray.forEach(id => {
+                    const r = restaurants.find(rest => rest.id === id);
+                    if (r) {
+                        cuisineCount[r.cuisine] = (cuisineCount[r.cuisine] || 0) + 1;
+                    }
+                });
+                
+                const favCuisine = Object.keys(cuisineCount).sort((a, b) => cuisineCount[b] - cuisineCount[a])[0];
+                const unvisitedSameCuisine = restaurants.filter(r => 
+                    r.cuisine === favCuisine && !visited.has(r.id)
+                ).slice(0, 2);
+                
+                unvisitedSameCuisine.forEach(r => {
+                    recommendations.push({
+                        name: r.name,
+                        reason: `You love ${favCuisine} food!`,
+                        id: r.id
+                    });
+                });
+                
+                // Recommend highly rated spots
+                const unvisitedHighRated = restaurants
+                    .filter(r => !visited.has(r.id) && r.rating >= 4.7)
+                    .sort((a, b) => b.rating - a.rating)
+                    .slice(0, 2);
+                
+                unvisitedHighRated.forEach(r => {
+                    if (!recommendations.find(rec => rec.id === r.id)) {
+                        recommendations.push({
+                            name: r.name,
+                            reason: `Top rated (${r.rating} ⭐) - ${r.knownFor}`,
+                            id: r.id
+                        });
+                    }
+                });
+            }
+
+            if (recommendations.length > 0) {
+                const recommendationsHtml = recommendations.slice(0, 3).map(rec => `
+                    <div class="recommendation-card" data-id="${rec.id}" style="cursor: pointer;">
+                        <div class="recommendation-title">${rec.name}</div>
+                        <div class="recommendation-desc">${rec.reason}</div>
+                    </div>
+                `).join('');
+                document.getElementById('recommendationsContent').innerHTML = recommendationsHtml;
+                document.getElementById('recommendationsSection').style.display = 'block';
+            } else {
+                document.getElementById('recommendationsSection').style.display = 'none';
+            }
+
+            // Visited list
+            const visitedRestaurants = restaurants.filter(r => visited.has(r.id));
+            const html = visitedRestaurants.length > 0
+                ? visitedRestaurants.map(r => `
+                    <div class="restaurant-card" data-id="${r.id}">
+                        <div class="restaurant-header">
+                            <div>
+                                <div class="restaurant-name">${r.name}</div>
+                                <div class="restaurant-cuisine">${r.cuisine}</div>
+                            </div>
+                            <div class="restaurant-price">${r.price}</div>
+                        </div>
+                        <div class="restaurant-meta">
+                            <span>📝 ${storage.getNotes(r.id).length} notes</span>
+                        </div>
+                    </div>
+                `).join('')
+                : '<div class="empty-state">Visit restaurants and track your favorites!</div>';
+
+            document.getElementById('visitedList').innerHTML = html;
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', (e) => {
+                const filter = e.target.dataset.filter;
+                
+                if (filter === 'menu-search') {
+                    // Toggle menu search mode
+                    const menuSearchBar = document.getElementById('menuSearchBar');
+                    const isActive = menuSearchBar.classList.contains('active');
+                    
+                    if (isActive) {
+                        menuSearchBar.classList.remove('active');
+                        e.target.classList.remove('active');
+                        document.getElementById('menuSearchInput').value = '';
+                        renderRestaurants('all', document.getElementById('searchInput').value);
+                    } else {
+                        menuSearchBar.classList.add('active');
+                        e.target.classList.add('active');
+                        document.querySelectorAll('.filter-chip').forEach(c => {
+                            if (c !== e.target) c.classList.remove('active');
+                        });
+                        document.getElementById('menuSearchInput').focus();
+                    }
+                } else {
+                    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                    e.target.classList.add('active');
+                    document.getElementById('menuSearchBar').classList.remove('active');
+                    currentFilter = filter;
+                    renderRestaurants(currentFilter, document.getElementById('searchInput').value);
+                }
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderRestaurants(currentFilter, e.target.value);
+        });
+
+        document.getElementById('menuSearchInput').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            
+            // Extract food keywords from natural language queries
+            const extractKeywords = (text) => {
+                // Remove common question words and phrases
+                const cleaned = text
+                    .replace(/which places have|where can i find|do you have|i want|looking for|show me|find me/gi, '')
+                    .replace(/\?/g, '')
+                    .trim();
+                
+                return cleaned;
+            };
+            
+            const searchTerm = extractKeywords(query);
+            renderRestaurants('all', '', searchTerm);
+        });
+
+        // Handle favorite and try-next button clicks
+        document.getElementById('restaurantList').addEventListener('click', (e) => {
+            const card = e.target.closest('.restaurant-card');
+            const actionBtn = e.target.closest('.action-btn');
+            
+            if (actionBtn) {
+                e.stopPropagation();
+                const restaurantId = parseInt(actionBtn.dataset.id);
+                const action = actionBtn.dataset.action;
+                
+                if (action === 'favorite') {
+                    storage.toggleFavorite(restaurantId);
+                } else if (action === 'trynext') {
+                    storage.toggleTryNext(restaurantId);
+                }
+                
+                renderRestaurants(currentFilter, document.getElementById('searchInput').value);
+            } else if (card) {
+                showDetail(parseInt(card.dataset.id));
+            }
+        });
+
+        // Handle similar restaurant clicks
+        document.getElementById('similarRestaurants').addEventListener('click', (e) => {
+            const card = e.target.closest('.similar-card');
+            if (card) {
+                showDetail(parseInt(card.dataset.id));
+            }
+        });
+
+        document.getElementById('visitedList').addEventListener('click', (e) => {
+            const card = e.target.closest('.restaurant-card');
+            if (card) {
+                showDetail(parseInt(card.dataset.id));
+                switchView('browse');
+            }
+        });
+
+        document.getElementById('backButton').addEventListener('click', () => {
+            document.getElementById('detailView').classList.remove('active');
+        });
+
+        document.getElementById('addNoteBtn').addEventListener('click', () => {
+            const note = prompt('What did you try? How was it?');
+            if (note) {
+                storage.addNote(currentRestaurant.id, note);
+                storage.addVisited(currentRestaurant.id);
+                renderNotes();
+                renderRestaurants(currentFilter, document.getElementById('searchInput').value);
+                
+                // Check for new badges
+                const newBadges = storage.checkBadges();
+                if (newBadges.length > 0) {
+                    showBadgeModal(newBadges[0]);
+                }
+            }
+        });
+
+        // Receipt upload
+        document.getElementById('uploadReceiptBtn').addEventListener('click', () => {
+            document.getElementById('receiptInput').click();
+        });
+
+        document.getElementById('receiptInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    storage.addReceipt(currentRestaurant.id, event.target.result);
+                    alert('Receipt verified! Visit recorded. 🎉');
+                    renderNotes();
+                    
+                    // Check for new badges
+                    const newBadges = storage.checkBadges();
+                    if (newBadges.length > 0) {
+                        showBadgeModal(newBadges[0]);
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Badge modal
+        function showBadgeModal(badge) {
+            document.getElementById('badgeModalIcon').textContent = badge.icon;
+            document.getElementById('badgeModalName').textContent = badge.name;
+            document.getElementById('badgeModalDesc').textContent = badge.desc;
+            document.getElementById('badgeModal').classList.add('active');
+        }
+
+        document.getElementById('badgeModalClose').addEventListener('click', () => {
+            document.getElementById('badgeModal').classList.remove('active');
+        });
+
+        // Recommendation clicks
+        document.getElementById('recommendationsContent').addEventListener('click', (e) => {
+            const card = e.target.closest('.recommendation-card');
+            if (card) {
+                showDetail(parseInt(card.dataset.id));
+                switchView('browse');
+            }
+        });
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                const view = e.currentTarget.dataset.view;
+                switchView(view);
+            });
+        });
+
+        function switchView(view) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.querySelector(`[data-view="${view}"]`).classList.add('active');
+
+            if (view === 'browse') {
+                document.getElementById('browseView').style.display = 'block';
+                document.getElementById('profileView').classList.remove('active');
+            } else if (view === 'profile') {
+                document.getElementById('browseView').style.display = 'none';
+                document.getElementById('profileView').classList.add('active');
+                renderProfile();
+            }
+        }
+
+        // Initialize
+        renderRestaurants();
+    </script>
+</body>
+</html>
